@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-select=none">
+    <title>A Message For You</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+            touch-action: none; /* Prevents zooming/scrolling while holding */
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            text-align: center;
+            width: 85%;
+            max-width: 400px;
+            border: 2px solid #ffb3c1;
+            z-index: 10;
+        }
+        h1 { color: #ff4d6d; font-size: 1.8rem; margin-bottom: 15px; }
+        p { color: #590d22; line-height: 1.5; font-size: 1.1rem; }
+        
+        .fingerprint-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 20px;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        .fingerprint-icon { width: 100px; height: 100px; position: relative; }
+        .fingerprint-paths path {
+            stroke: #ff6fbe;
+            stroke-width: 4;
+            stroke-dasharray: 300;
+            stroke-dashoffset: 300;
+            transition: stroke-dashoffset 2.5s linear;
+        }
+        .scan-line {
+            fill: #ff6fbe;
+            transform: translateY(-20px);
+            transition: transform 2.5s linear;
+        }
+        .active .fingerprint-paths path { stroke-dashoffset: 0; }
+        .active .scan-line { transform: translateY(180px); }
+        .hint { margin-top: 10px; color: #ff6fbe; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Happy Valentine's Day!</h1>
+        <p>To my favorite person, every day feels brighter with you. Thank you for being you. ❤️</p>
+        <div class="fingerprint-container" id="scanner">
+            <svg class="fingerprint-icon" viewBox="0 0 200 200">
+                <g class="fingerprint-paths" fill="none" stroke-linecap="round">
+                    <path d="M100 30 C50 30 30 60 30 100" />
+                    <path d="M100 30 C150 30 170 60 170 100" />
+                    <path d="M50 100 C50 60 80 50 100 50 C150 50 150 100 150 100" />
+                    <path d="M70 100 C70 80 130 80 130 100" />
+                    <path d="M100 100 C100 150 100 180 100 180" />
+                </g>
+                <rect class="scan-line" x="0" y="0" width="200" height="10"/>
+            </svg>
+            <span class="hint">Hold to unlock surprise</span>
+        </div>
+    </div>
+
+    <script>
+        const container = document.getElementById('scanner');
+        let holdTimer;
+        const startHold = (e) => {
+            e.preventDefault(); 
+            container.classList.add('active');
+            holdTimer = setTimeout(() => { window.location.href = 'rose.html'; }, 2500);
+        };
+        const cancelHold = () => { container.classList.remove('active'); clearTimeout(holdTimer); };
+
+        container.addEventListener('touchstart', startHold);
+        container.addEventListener('touchend', cancelHold);
+        container.addEventListener('mousedown', startHold);
+        container.addEventListener('mouseup', cancelHold);
+    </script>
+</body>
+</html>

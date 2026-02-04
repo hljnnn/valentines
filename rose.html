@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Precious Rose</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+        .rose-wrapper {
+            position: relative;
+            transform: scale(1.1);
+            animation: bob 3s infinite ease-in-out;
+        }
+        @keyframes bob { 0%, 100% { transform: scale(1.1) translateY(0); } 50% { transform: scale(1.1) translateY(-10px); } }
+        
+        .petal {
+            width: 45px; height: 45px;
+            background: radial-gradient(circle, #ffb3c1, #ff4d6d);
+            border-radius: 50%;
+            position: absolute;
+        }
+        .p1 { top: -20px; left: 0px; }
+        .p2 { top: 0px; left: 20px; }
+        .p3 { top: 20px; left: 10px; }
+        .p4 { top: 20px; left: -10px; }
+        .p5 { top: 0px; left: -20px; }
+        .center {
+            width: 30px; height: 30px;
+            background: #c9184a;
+            border-radius: 50%;
+            position: absolute;
+            z-index: 10;
+        }
+        .stem { width: 6px; height: 100px; background: #2d6a4f; margin-top: 40px; }
+        .message { margin-top: 30px; text-align: center; color: #ff4d6d; padding: 0 20px; }
+        
+        @media (max-width: 480px) { .rose-wrapper { transform: scale(0.9); } }
+    </style>
+</head>
+<body>
+    <div class="rose-wrapper">
+        <div class="center"></div>
+        <div class="petal p1"></div><div class="petal p2"></div>
+        <div class="petal p3"></div><div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="stem"></div>
+    </div>
+    <div class="message">
+        <h1>Happy Valentine's Day!</h1>
+        <p>A simple rose for the cutiest person I know. ✨</p>
+    </div>
+</body>
+</html>
